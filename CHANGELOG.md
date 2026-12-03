@@ -5,6 +5,12 @@
 ### Added
 - Wired shared `craft-ai-ui` (`LlmSettingsPanel` + async `complete_live`) into `graphcraft-app` (`Chat` tab, `Window > LLM Settings...`, and `Ctrl+K` Command Palette) backed by `~/.craft/ai_config.json`.
 - Added `ctx.set_zoom_factor` UI zoom (`Ctrl + Wheel` outside canvas, `Ctrl + Plus / Minus / 0`).
+- Added cross-platform GitHub Actions CI workflow (`.github/workflows/ci.yml`) and `.cargo/config.toml` `xtask` alias.
+- Expanded workspace test suite to Tier 2 (53 passing tests: 35 core + 9 mcp + 9 app).
+
+### Fixed
+- Replaced `../../../aicraft` sibling path dependency with pinned git dependency (`sandraschi/aicraft` rev `85b5911`) so fresh-clone builds succeed standalone.
+- Resolved workspace manifest warnings (`xtask` lints inheritance, unused `chrono` and `repository` fields) and gitignored `data/`.
 
 ## [0.1.0] - 2026-11-22
 
