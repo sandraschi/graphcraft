@@ -1813,4 +1813,57 @@ mod tests {
             });
         llm_harness.run();
     }
+
+    #[test]
+    fn headless_egui_kittest_table_view_renders() {
+        let mut app = GraphCraftApp::new_headless();
+        let mut harness = Harness::new_ui(|ui| {
+            apply_theme(ui.ctx(), app.light_mode);
+            egui::CentralPanel::default().show(ui, |ui| {
+                app.render_table_view(ui);
+            });
+        });
+        harness.run();
+    }
+
+    #[test]
+    fn headless_egui_kittest_right_inspector_renders() {
+        let mut app = GraphCraftApp::new_headless();
+        let mut harness = egui_kittest::HarnessBuilder::default()
+            .with_accessibility_check(false)
+            .build_ui(|ui| {
+                apply_theme(ui.ctx(), app.light_mode);
+                egui::CentralPanel::default().show(ui, |ui| {
+                    app.render_right_inspector(ui);
+                });
+            });
+        harness.run();
+    }
+
+    #[test]
+    fn headless_egui_kittest_canvas_renders_in_dark_and_light() {
+        let mut app = GraphCraftApp::new_headless();
+        for light in [false, true] {
+            app.light_mode = light;
+            let mut harness = Harness::new_ui(|ui| {
+                apply_theme(ui.ctx(), app.light_mode);
+                egui::CentralPanel::default().show(ui, |ui| {
+                    let ctx = ui.ctx().clone();
+                    app.render_canvas(&ctx, ui);
+                });
+            });
+            harness.run();
+        }
+    }
+
+    #[test]
+    fn app_shortest_path_highlight_and_clear() {
+        let mut app = GraphCraftApp::new_headless();
+        app.compute_path_highlight();
+        assert!(!app.highlighted_path.is_empty());
+        assert!(!app.highlighted_edges.is_empty());
+        app.clear_path_highlight();
+        assert!(app.highlighted_path.is_empty());
+        assert!(app.highlighted_edges.is_empty());
+    }
 }

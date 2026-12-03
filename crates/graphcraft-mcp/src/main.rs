@@ -471,4 +471,79 @@ mod tests {
         let notif = r#"{"jsonrpc":"2.0","method":"notifications/initialized"}"#;
         assert!(process_jsonrpc_line(&mut engine, notif).is_none());
     }
+
+    #[test]
+    fn mcp_ping_returns_empty_result() {
+        let mut engine = GraphEngine::new_with_demo();
+        let req = r#"{"jsonrpc":"2.0","id":10,"method":"ping"}"#;
+        let resp = process_jsonrpc_line(&mut engine, req);
+        assert!(resp.is_some());
+        if let Some(v) = resp {
+            assert_eq!(v["id"], 10);
+            assert!(v["result"].is_object());
+        }
+    }
+
+    #[test]
+    fn mcp_unknown_method_returns_32601() {
+        let mut engine = GraphEngine::new_with_demo();
+        let req = r#"{"jsonrpc":"2.0","id":11,"method":"does/not/exist"}"#;
+        let resp = process_jsonrpc_line(&mut engine, req);
+        assert!(resp.is_some());
+        if let Some(v) = resp {
+            assert_eq!(v["error"]["code"], -32601);
+        }
+    }
+
+    #[test]
+    fn mcp_malformed_json_returns_parse_error() {
+        let mut engine = GraphEngine::new_with_demo();
+        let resp = process_jsonrpc_line(&mut engine, "{not valid json");
+        assert!(resp.is_some());
+        if let Some(v) = resp {
+            assert_eq!(v["error"]["code"], -32700);
+        }
+    }
+
+    #[test]
+    fn mcp_unknown_tool_returns_is_error_true() {
+        let mut engine = GraphEngine::new_with_demo();
+        let req = r#"{"jsonrpc":"2.0","id":12,"method":"tools/call","params":{"name":"bogus_tool","arguments":{}}}"#;
+        let resp = process_jsonrpc_line(&mut engine, req);
+        assert!(resp.is_some());
+        if let Some(v) = resp {
+            assert_eq!(v["result"]["isError"], true);
+        }
+    }
+
+    #[test]
+    fn mcp_tools_call_status_stats_list_export() {
+        let mut engine = GraphEngine::new_with_demo();
+        for tool in [
+            "graph_status",
+            "graph_stats",
+            "graph_list_nodes",
+            "graph_export",
+        ] {
+            let req = format!(
+                r#"{{"jsonrpc":"2.0","id":20,"method":"tools/call","params":{{"name":"{tool}","arguments":{{"format":"dot"}}}}}}"#
+            );
+            let resp = process_jsonrpc_line(&mut engine, &req);
+            assert!(resp.is_some());
+            if let Some(v) = resp {
+                assert_eq!(v["result"]["isError"], false);
+            }
+        }
+    }
+
+    #[test]
+    fn mcp_add_edge_missing_node_returns_is_error_true() {
+        let mut engine = GraphEngine::new_with_demo();
+        let req = r#"{"jsonrpc":"2.0","id":21,"method":"tools/call","params":{"name":"graph_add_edge","arguments":{"source":"boomy","target":"nope","relation":"links"}}}"#;
+        let resp = process_jsonrpc_line(&mut engine, req);
+        assert!(resp.is_some());
+        if let Some(v) = resp {
+            assert_eq!(v["result"]["isError"], true);
+        }
+    }
 }

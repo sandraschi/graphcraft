@@ -786,4 +786,339 @@ mod tests {
         }
         let _ = std::fs::remove_file(&db_path);
     }
+
+    #[test]
+    fn node_kind_drawer_roundtrips_json() {
+        let mut engine = GraphEngine::new_empty("DrawerTest");
+        let res = dispatch(
+            &mut engine,
+            Command::AddNode {
+                id: Some("d1".into()),
+                label: "Backoffice Apps".into(),
+                kind: Some(NodeKind::Drawer),
+                notes: Some("billcraft\nspendcraft\nbuchcraft".into()),
+                tags: Some(vec!["drawer".into()]),
+                x: Some(0.0),
+                y: Some(0.0),
+            },
+        );
+        assert_eq!(res["ok"], true);
+        assert_eq!(engine.doc.nodes[0].kind, NodeKind::Drawer);
+    }
+
+    #[test]
+    fn update_nonexistent_node_returns_error() {
+        let mut engine = GraphEngine::new_empty("Test");
+        let res = dispatch(
+            &mut engine,
+            Command::UpdateNode {
+                id: "missing".into(),
+                label: Some("X".into()),
+                kind: None,
+                notes: None,
+                tags: None,
+                x: None,
+                y: None,
+            },
+        );
+        assert_eq!(res["ok"], false);
+    }
+
+    #[test]
+    fn update_node_empty_label_rejected() {
+        let mut engine = GraphEngine::new_with_demo();
+        let res = dispatch(
+            &mut engine,
+            Command::UpdateNode {
+                id: "boomy".into(),
+                label: Some("   ".into()),
+                kind: None,
+                notes: None,
+                tags: None,
+                x: None,
+                y: None,
+            },
+        );
+        assert_eq!(res["ok"], false);
+    }
+
+    #[test]
+    fn delete_nonexistent_node_returns_error() {
+        let mut engine = GraphEngine::new_empty("Test");
+        let res = dispatch(&mut engine, Command::DeleteNode { id: "ghost".into() });
+        assert_eq!(res["ok"], false);
+    }
+
+    #[test]
+    fn add_edge_empty_relation_rejected() {
+        let mut engine = GraphEngine::new_with_demo();
+        let res = dispatch(
+            &mut engine,
+            Command::AddEdge {
+                id: None,
+                source: "boomy".into(),
+                target: "storytold".into(),
+                relation: "  ".into(),
+                weight: None,
+            },
+        );
+        assert_eq!(res["ok"], false);
+    }
+
+    #[test]
+    fn delete_edge_removes_only_target_edge() {
+        let mut engine = GraphEngine::new_with_demo();
+        let before = engine.doc.edges.len();
+        let res = dispatch(&mut engine, Command::DeleteEdge { id: "e1".into() });
+        assert_eq!(res["ok"], true);
+        assert_eq!(engine.doc.edges.len(), before - 1);
+        assert!(!engine.doc.edges.iter().any(|e| e.id == "e1"));
+    }
+
+    #[test]
+    fn delete_nonexistent_edge_returns_error() {
+        let mut engine = GraphEngine::new_with_demo();
+        let res = dispatch(&mut engine, Command::DeleteEdge { id: "e999".into() });
+        assert_eq!(res["ok"], false);
+    }
+
+    #[test]
+    fn directed_shortest_path_respects_edge_direction() {
+        let mut engine = GraphEngine::new_empty("DirTest");
+        let _ = dispatch(
+            &mut engine,
+            Command::AddNode {
+                id: Some("a".into()),
+                label: "A".into(),
+                kind: None,
+                notes: None,
+                tags: None,
+                x: None,
+                y: None,
+            },
+        );
+        let _ = dispatch(
+            &mut engine,
+            Command::AddNode {
+                id: Some("b".into()),
+                label: "B".into(),
+                kind: None,
+                notes: None,
+                tags: None,
+                x: None,
+                y: None,
+            },
+        );
+        let _ = dispatch(
+            &mut engine,
+            Command::AddEdge {
+                id: None,
+                source: "a".into(),
+                target: "b".into(),
+                relation: "to".into(),
+                weight: Some(1.0),
+            },
+        );
+        let fwd = find_shortest_path(&engine.doc, "a", "b", true);
+        assert!(matches!(fwd, Ok(ref r) if r.found));
+        let rev = find_shortest_path(&engine.doc, "b", "a", true);
+        assert!(matches!(rev, Ok(ref r) if !r.found));
+    }
+
+    #[test]
+    fn shortest_path_same_source_and_target_returns_zero_cost() {
+        let engine = GraphEngine::new_with_demo();
+        let res = find_shortest_path(&engine.doc, "boomy", "boomy", false);
+        assert!(
+            matches!(res, Ok(ref r) if r.found && r.total_cost == 0.0 && r.path == vec!["boomy"])
+        );
+    }
+
+    #[test]
+    fn shortest_path_disconnected_graph_returns_not_found() {
+        let mut engine = GraphEngine::new_empty("Disc");
+        let _ = dispatch(
+            &mut engine,
+            Command::AddNode {
+                id: Some("x".into()),
+                label: "X".into(),
+                kind: None,
+                notes: None,
+                tags: None,
+                x: None,
+                y: None,
+            },
+        );
+        let _ = dispatch(
+            &mut engine,
+            Command::AddNode {
+                id: Some("y".into()),
+                label: "Y".into(),
+                kind: None,
+                notes: None,
+                tags: None,
+                x: None,
+                y: None,
+            },
+        );
+        let res = find_shortest_path(&engine.doc, "x", "y", false);
+        assert!(matches!(res, Ok(ref r) if !r.found && r.path.is_empty()));
+    }
+
+    #[test]
+    fn compute_stats_empty_graph_returns_zeroes() {
+        let engine = GraphEngine::new_empty("Empty");
+        let stats = compute_stats(&engine.doc);
+        assert_eq!(stats.node_count, 0);
+        assert_eq!(stats.edge_count, 0);
+        assert_eq!(stats.density, 0.0);
+        assert!(!stats.has_cycles);
+    }
+
+    #[test]
+    fn compute_stats_detects_cycles_when_cycle_exists() {
+        let mut engine = GraphEngine::new_empty("Cycle");
+        for id in ["n1", "n2"] {
+            let _ = dispatch(
+                &mut engine,
+                Command::AddNode {
+                    id: Some(id.into()),
+                    label: id.into(),
+                    kind: None,
+                    notes: None,
+                    tags: None,
+                    x: None,
+                    y: None,
+                },
+            );
+        }
+        let _ = dispatch(
+            &mut engine,
+            Command::AddEdge {
+                id: None,
+                source: "n1".into(),
+                target: "n2".into(),
+                relation: "r".into(),
+                weight: None,
+            },
+        );
+        let _ = dispatch(
+            &mut engine,
+            Command::AddEdge {
+                id: None,
+                source: "n2".into(),
+                target: "n1".into(),
+                relation: "r".into(),
+                weight: None,
+            },
+        );
+        let stats = compute_stats(&engine.doc);
+        assert!(stats.has_cycles);
+    }
+
+    #[test]
+    fn pagerank_empty_graph_returns_empty() {
+        let engine = GraphEngine::new_empty("Empty");
+        assert!(compute_pagerank(&engine.doc, 0.85, 25).is_empty());
+    }
+
+    #[test]
+    fn unknown_export_format_rejected() {
+        let mut engine = GraphEngine::new_with_demo();
+        let res = dispatch(
+            &mut engine,
+            Command::Export {
+                format: "xlsx".into(),
+            },
+        );
+        assert_eq!(res["ok"], false);
+    }
+
+    #[test]
+    fn unknown_layout_mode_rejected() {
+        let mut engine = GraphEngine::new_with_demo();
+        let res = dispatch(
+            &mut engine,
+            Command::RunLayout {
+                mode: "hyperbolic".into(),
+                steps: None,
+            },
+        );
+        assert_eq!(res["ok"], false);
+    }
+
+    #[test]
+    fn dot_export_escapes_quotes() {
+        let mut engine = GraphEngine::new_empty("DotEsc");
+        let _ = dispatch(
+            &mut engine,
+            Command::AddNode {
+                id: Some("q1".into()),
+                label: "Node \"Quoted\"".into(),
+                kind: None,
+                notes: None,
+                tags: None,
+                x: None,
+                y: None,
+            },
+        );
+        let res = dispatch(
+            &mut engine,
+            Command::Export {
+                format: "dot".into(),
+            },
+        );
+        let content = res["data"]["content"].as_str().unwrap_or("");
+        assert!(content.contains("Node \\\"Quoted\\\""));
+    }
+
+    #[test]
+    fn mermaid_export_sanitizes_node_ids() {
+        let mut engine = GraphEngine::new_empty("Mmd");
+        let _ = dispatch(
+            &mut engine,
+            Command::AddNode {
+                id: Some("bad-id.1".into()),
+                label: "Clean".into(),
+                kind: None,
+                notes: None,
+                tags: None,
+                x: None,
+                y: None,
+            },
+        );
+        let res = dispatch(
+            &mut engine,
+            Command::Export {
+                format: "mermaid".into(),
+            },
+        );
+        let content = res["data"]["content"].as_str().unwrap_or("");
+        assert!(content.contains("bad_id_1[\"Clean\"]"));
+    }
+
+    #[test]
+    fn gexf_export_escapes_xml_entities() {
+        let mut engine = GraphEngine::new_empty("Xml");
+        let _ = dispatch(
+            &mut engine,
+            Command::AddNode {
+                id: Some("x1".into()),
+                label: "A & B <C>".into(),
+                kind: None,
+                notes: None,
+                tags: None,
+                x: None,
+                y: None,
+            },
+        );
+        let res = dispatch(
+            &mut engine,
+            Command::Export {
+                format: "gexf".into(),
+            },
+        );
+        let content = res["data"]["content"].as_str().unwrap_or("");
+        assert!(content.contains("A &amp; B &lt;C&gt;"));
+    }
 }
