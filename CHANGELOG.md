@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Added `--light` startup flag, `scripts/capture-screenshots.ps1`, Dark/Light desktop screenshots (`docs/screenshots/`), README Preview section, and CI badge.
 - Wired shared `craft-ai-ui` (`LlmSettingsPanel` + async `complete_live`) into `graphcraft-app` (`Chat` tab, `Window > LLM Settings...`, and `Ctrl+K` Command Palette) backed by `~/.craft/ai_config.json`.
 - Added `ctx.set_zoom_factor` UI zoom (`Ctrl + Wheel` outside canvas, `Ctrl + Plus / Minus / 0`).
 - Added cross-platform GitHub Actions CI workflow (`.github/workflows/ci.yml`) and `.cargo/config.toml` `xtask` alias.

@@ -10,6 +10,6 @@
 - [x] High-contrast Light + Dark themes + `Ctrl + Wheel` zoom + standard menu bar
 - [x] Honest README Feature Matrix (`Implemented` / `Planned`)
 - [x] Cross-platform GitHub Actions CI (Windows, macOS, Linux) + `SHA256SUMS.txt`
-- [ ] Dark + Light desktop screenshots captured (`docs/screenshots/`)
+- [x] Dark + Light desktop screenshots captured (`docs/screenshots/dark.png`, `docs/screenshots/light.png`)
 - [x] Expand test count from Tier 1 (>=20) to Tier 2 (>=50) - 53/53 passing (35 core + 9 mcp + 9 app)
 - [ ] Submit 4-field application at https://getartcraft.com/beta

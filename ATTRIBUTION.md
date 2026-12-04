@@ -21,3 +21,5 @@ with the Storytold `craft-contrib` SPDX allowlist (`MIT`, `Apache-2.0`, `BSD-2-C
 | Asset | Author | Source | Licence | Notes |
 |---|---|---|---|---|
 | `assets/graph.svg` | GraphCraft contributors | Original procedural vector graph emblem | MIT OR Apache-2.0 | App emblem / domain asset |
+| `docs/screenshots/dark.png` | Sandra Schipal | Captured from live GraphCraft desktop studio (`scripts/capture-screenshots.ps1`) | MIT OR Apache-2.0 | Dark theme README preview |
+| `docs/screenshots/light.png` | Sandra Schipal | Captured from live GraphCraft desktop studio (`scripts/capture-screenshots.ps1`) | MIT OR Apache-2.0 | Light theme README preview |

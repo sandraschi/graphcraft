@@ -49,7 +49,7 @@ fn run_smoke() -> i32 {
 
 fn print_help() {
     println!(
-        "graphcraft-app {}\n\nUSAGE:\n    graphcraft-app [OPTIONS]\n\nOPTIONS:\n    --db <PATH>              SQLite database path (default: per-user app data dir)\n    --smoke, --smoke-test    Run headless smoke checks and exit\n    -h, --help               Print this help message and exit\n    -V, --version            Print version and exit",
+        "graphcraft-app {}\n\nUSAGE:\n    graphcraft-app [OPTIONS]\n\nOPTIONS:\n    --db <PATH>              SQLite database path (default: per-user app data dir)\n    --light                  Start in high-contrast Light theme\n    --smoke, --smoke-test    Run headless smoke checks and exit\n    -h, --help               Print this help message and exit\n    -V, --version            Print version and exit",
         env!("CARGO_PKG_VERSION")
     );
 }
@@ -82,6 +82,7 @@ fn main() {
     }
 
     let db_path = parse_db_arg(&args).unwrap_or_else(graphcraft_core::db::default_db_path);
+    let start_light = args.iter().any(|a| a == "--light");
 
     let native_options = eframe::NativeOptions {
         viewport: eframe::egui::ViewportBuilder::default()
@@ -94,7 +95,14 @@ fn main() {
     if let Err(err) = eframe::run_native(
         "GraphCraft",
         native_options,
-        Box::new(move |cc| Ok(Box::new(GraphCraftApp::new_with_db(cc, db_path)))),
+        Box::new(move |cc| {
+            let mut app = GraphCraftApp::new_with_db(cc, db_path);
+            if start_light {
+                app.light_mode = true;
+                app::apply_theme(&cc.egui_ctx, true);
+            }
+            Ok(Box::new(app))
+        }),
     ) {
         eprintln!("Failed to launch GraphCraft UI: {err}");
         std::process::exit(1);

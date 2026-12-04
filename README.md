@@ -1,5 +1,6 @@
 # GraphCraft
 
+[![CI](https://github.com/sandraschi/graphcraft/actions/workflows/ci.yml/badge.svg)](https://github.com/sandraschi/graphcraft/actions/workflows/ci.yml)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-MIT)
 [![Rust: Safe](https://img.shields.io/badge/rust-forbid%20unsafe__code-orange?logo=rust)](./Cargo.toml)
 [![GUI: egui 0.37](https://img.shields.io/badge/GUI-egui%200.37-00a8e8)](./crates/graphcraft-app/Cargo.toml)
@@ -13,6 +14,20 @@ Pure-Rust Knowledge Graph, Brainstorming & Network Analysis Studio (**Labeled Pr
 Clean-room desktop alternative to bloated Electron note canvases and legacy Java graph tools. Zero GC pauses, zero runtime dependencies, zero network sockets required for desktop operation.
 
 > **Scope note**: GraphCraft is a **brainstorming and system-mapping studio** -- **not** a backoffice/ERP craft app (no invoices, payroll, or inventory).
+
+---
+
+## Preview
+
+| Dark Studio (Infinite Canvas + Inspector) | Light Studio (High-Contrast Daylight) |
+| :---: | :---: |
+| ![GraphCraft Dark Studio](docs/screenshots/dark.png) | ![GraphCraft Light Studio](docs/screenshots/light.png) |
+
+Regenerate local screenshots into `docs/screenshots/`:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\capture-screenshots.ps1
+```
 
 ---
 
