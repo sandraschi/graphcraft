@@ -10,3 +10,7 @@
 .env
 .DS_Store
 Thumbs.db
+
+# editor and agent backup files
+*.bak-*
+*.bak_*
