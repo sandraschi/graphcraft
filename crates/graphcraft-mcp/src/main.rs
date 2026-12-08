@@ -260,7 +260,7 @@ fn handle_mcp_call(engine: &mut GraphEngine, name: &str, args: &Value) -> Value 
 }
 
 pub fn process_jsonrpc_line(engine: &mut GraphEngine, line: &str) -> Option<Value> {
-    let trimmed = line.trim();
+    let trimmed = line.trim().trim_start_matches('\u{feff}').trim();
     if trimmed.is_empty() {
         return None;
     }
