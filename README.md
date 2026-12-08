@@ -1,6 +1,7 @@
 # GraphCraft
 
 [![CI](https://github.com/sandraschi/graphcraft/actions/workflows/ci.yml/badge.svg)](https://github.com/sandraschi/graphcraft/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/sandraschi/graphcraft)](https://github.com/sandraschi/graphcraft/releases/tag/v0.1.0)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE-MIT)
 [![Rust: Safe](https://img.shields.io/badge/rust-forbid%20unsafe__code-orange?logo=rust)](./Cargo.toml)
 [![GUI: egui 0.37](https://img.shields.io/badge/GUI-egui%200.37-00a8e8)](./crates/graphcraft-app/Cargo.toml)
@@ -54,7 +55,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\capture-screenshots.
 | Interactive Node Inspector | **Implemented** | Real-time label, semantic kind (`Concept`, `Project`, `Person`, `Hardware`, `Document`, `Cluster`, `Drawer`), markdown notes, tags, metadata, and incident edge management |
 | In-App Help & Craft Floor | **Implemented** | 6-tab Help (`Get Started`, `Canvas & Controls`, `Algorithms & Layouts`, `CLI & MCP`, `Shortcuts & Tips`, `Technical Info`), [HELP.md](./HELP.md), `English`/`Deutsch` locale, `scripts/craft-floor.ps1` |
 | Interactive Format Import (DOT/GEXF) | **Planned** | Currently imports GraphCraft JSON documents; DOT/GEXF parser planned for v0.2 |
-| NSIS Current-User Installer | **Partial** | `installer/craft-installer.nsi` + `scripts/release.ps1` scaffold vendored; release build pending |
+| NSIS Current-User Installer | **Implemented** | `graphcraft-0.1.0-setup.exe`, plain Windows `.exe` binaries, portable zip, and `SHA256SUMS.txt` on [v0.1.0 Release](https://github.com/sandraschi/graphcraft/releases/tag/v0.1.0) |
 
 ---
 
@@ -117,6 +118,14 @@ graphcraft-mcp (L2: clap CLI + MCP stdio server) --+
 | `graph_stats` | Compute topology stats, cycles, density, and top PageRank hubs |
 | `graph_shortest_path` | Run Dijkstra weighted shortest path between `source` and `target` |
 | `graph_export` | Export workspace to `json`, `dot`, `mermaid`, or `gexf` |
+
+---
+
+## Install
+
+Download the per-user Windows installer (`graphcraft-0.1.0-setup.exe`) or plain Windows binaries (`graphcraft-app.exe`, `graphcraft-mcp.exe`) with `SHA256SUMS.txt` from [GitHub Releases (v0.1.0)](https://github.com/sandraschi/graphcraft/releases/tag/v0.1.0).
+
+Windows may show a SmartScreen warning because the installer is unsigned: choose **More info > Run anyway**.
 
 ---
 
