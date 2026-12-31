@@ -6,6 +6,7 @@
 - Fixed: The programs start on a Windows without the Visual C++ runtime. Before, they needed `VCRUNTIME140.dll` and did not start on a fresh Windows.
 - Fixed: No black console window beside the app.
 - MCP server: works with clients on an older protocol version.
+- Changed: the sample graph uses invented people. Graphs you already have stay as they are.
 
 ## Downloads (Windows x64)
 

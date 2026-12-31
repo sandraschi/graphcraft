@@ -123,7 +123,7 @@ impl GraphCraftApp {
             search_query: String::new(),
             new_node_label: String::new(),
             new_node_kind: NodeKind::Concept,
-            new_edge_source: "sandra".into(),
+            new_edge_source: "mira".into(),
             new_edge_target: "graphcraft".into(),
             new_edge_relation: "relates_to".into(),
             path_source: "boomy".into(),

@@ -566,19 +566,14 @@ mod tests {
     #[test]
     fn deleting_node_cascades_incident_edges() {
         let mut engine = GraphEngine::new_with_demo();
-        let res = dispatch(
-            &mut engine,
-            Command::DeleteNode {
-                id: "sandra".into(),
-            },
-        );
+        let res = dispatch(&mut engine, Command::DeleteNode { id: "mira".into() });
         assert_eq!(res["ok"], true);
         assert_eq!(res["data"]["removed_incident_edges"], 4);
         assert!(!engine
             .doc
             .edges
             .iter()
-            .any(|e| e.source == "sandra" || e.target == "sandra"));
+            .any(|e| e.source == "mira" || e.target == "mira"));
     }
 
     #[test]
