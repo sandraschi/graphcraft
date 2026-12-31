@@ -1714,6 +1714,12 @@ pub fn apply_theme(ctx: &egui::Context, light: bool) {
         visuals.widgets.noninteractive.bg_stroke = Stroke::new(1.0, Color32::from_rgb(51, 65, 85));
     }
     visuals.widgets.noninteractive.corner_radius = CornerRadius::same(4);
+    // Fix the theme first: otherwise the system theme replaces these colours.
+    ctx.set_theme(if light {
+        egui::Theme::Light
+    } else {
+        egui::Theme::Dark
+    });
     ctx.set_visuals(visuals);
 }
 
