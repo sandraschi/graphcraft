@@ -1565,7 +1565,7 @@ impl eframe::App for GraphCraftApp {
                 .resizable(false)
                 .open(&mut self.show_about)
                 .show(&ctx, |ui| {
-                    ui.heading("GraphCraft v0.1.0");
+                    ui.heading(concat!("GraphCraft v", env!("CARGO_PKG_VERSION")));
                     ui.label("Pure-Rust Knowledge Graph & Network Studio");
                     ui.label("Dual-licensed MIT OR Apache-2.0");
                     ui.label("Clean-room ArtCraft community beta candidate.");
