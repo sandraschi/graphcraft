@@ -1517,7 +1517,7 @@ dependencies = [
 
 [[package]]
 name = "graphcraft-app"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "craft-ai-ui",
  "eframe",
@@ -1529,7 +1529,7 @@ dependencies = [
 
 [[package]]
 name = "graphcraft-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "petgraph 0.6.5",
  "rusqlite",
@@ -1541,7 +1541,7 @@ dependencies = [
 
 [[package]]
 name = "graphcraft-mcp"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "clap",
  "graphcraft-core",
@@ -4565,7 +4565,7 @@ checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
 
 [[package]]
 name = "xtask"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde_json",
 ]

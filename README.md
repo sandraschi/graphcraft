@@ -55,7 +55,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\capture-screenshots.
 | Interactive Node Inspector | **Implemented** | Real-time label, semantic kind (`Concept`, `Project`, `Person`, `Hardware`, `Document`, `Cluster`, `Drawer`), markdown notes, tags, metadata, and incident edge management |
 | In-App Help & Craft Floor | **Implemented** | 6-tab Help (`Get Started`, `Canvas & Controls`, `Algorithms & Layouts`, `CLI & MCP`, `Shortcuts & Tips`, `Technical Info`), [HELP.md](./HELP.md), `English`/`Deutsch` locale, `scripts/craft-floor.ps1` |
 | Interactive Format Import (DOT/GEXF) | **Planned** | Currently imports GraphCraft JSON documents; DOT/GEXF parser planned for v0.2 |
-| NSIS Current-User Installer | **Implemented** | `graphcraft-0.1.0-setup.exe`, plain Windows `.exe` binaries, portable zip, and `SHA256SUMS.txt` on [v0.1.0 Release](https://github.com/sandraschi/graphcraft/releases/tag/v0.1.0) |
+| NSIS Current-User Installer | **Implemented** | `graphcraft-0.1.1-setup.exe`, plain Windows `.exe` binaries, portable zip, and `SHA256SUMS.txt` on [v0.1.0 Release](https://github.com/sandraschi/graphcraft/releases/tag/v0.1.0) |
 
 ---
 
@@ -123,7 +123,7 @@ graphcraft-mcp (L2: clap CLI + MCP stdio server) --+
 
 ## Install
 
-Download the per-user Windows installer (`graphcraft-0.1.0-setup.exe`) or plain Windows binaries (`graphcraft-app.exe`, `graphcraft-mcp.exe`) with `SHA256SUMS.txt` from [GitHub Releases (v0.1.0)](https://github.com/sandraschi/graphcraft/releases/tag/v0.1.0).
+Download the per-user Windows installer (`graphcraft-0.1.1-setup.exe`) or plain Windows binaries (`graphcraft-app.exe`, `graphcraft-mcp.exe`) with `SHA256SUMS.txt` from [GitHub Releases (v0.1.0)](https://github.com/sandraschi/graphcraft/releases/tag/v0.1.0).
 
 Windows may show a SmartScreen warning because the installer is unsigned: choose **More info > Run anyway**.
 
